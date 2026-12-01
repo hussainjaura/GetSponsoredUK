@@ -4,10 +4,13 @@
   "private": true,
   "description": "Free tool to check if a UK job can sponsor a Skilled Worker visa.",
   "workspaces": [
+    "client",
     "server"
   ],
   "scripts": {
+    "dev:client": "npm run dev -w client",
     "dev:server": "npm run dev -w server",
+    "build": "npm run build -w client",
     "test": "npm test -w server"
   }
 }
