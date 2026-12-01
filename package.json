@@ -3,11 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "description": "Free tool to check if a UK job can sponsor a Skilled Worker visa.",
+  "workspaces": [
+    "server"
+  ],
   "scripts": {
-    "start": "node server/index.js",
-    "dev": "node --watch server/index.js"
-  },
-  "dependencies": {
-    "express": "^4.21.2"
+    "dev:server": "npm run dev -w server",
+    "test": "npm test -w server"
   }
 }
