@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Sponsor {
+  id               String   @id @default(uuid())
+  organisationName String
+  // lowercased name without ltd/plc/punctuation, used for fuzzy search:
+  normalisedName   String
+  townCity         String?
+  county           String?
+  typeRating       String?
+  route            String?
+  importedAt       DateTime @default(now())
+
+  @@index([normalisedName])
+}
+
+model Occupation {
+  socCode        String   @id
+  title          String
+  // example job titles used to match what people paste in:
+  relatedTitles  String[]
+  eligible       Boolean
+  goingRate      Int
+  newEntrantRate Int?
+  effectiveFrom  DateTime
+  sourceUrl      String
+}
+
+model Threshold {
+  id            String   @id @default(uuid())
+  // e.g. general_threshold or new_entrant_threshold:
+  name          String
+  amount        Int
+  effectiveFrom DateTime
+  sourceUrl     String
+
+  @@index([name, effectiveFrom])
+}
+
+model Import {
+  id           String   @id @default(uuid())
+  source       String
+  rowsImported Int
+  importedAt   DateTime @default(now())
+}

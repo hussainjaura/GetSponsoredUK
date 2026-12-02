@@ -6,15 +6,23 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env src/local.js",
     "dev": "node --env-file-if-exists=.env --watch src/local.js",
-    "test": "node --experimental-vm-modules ../node_modules/jest/bin/jest.js"
+    "test": "node --experimental-vm-modules ../node_modules/jest/bin/jest.js",
+    "postinstall": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:studio": "prisma studio"
   },
   "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "cors": "^2.8.6",
     "express": "^4.21.2",
-    "helmet": "^8.3.0"
+    "helmet": "^8.3.0",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "jest": "^29.7.0",
+    "prisma": "^7.10.1",
     "supertest": "^7.0.0"
   },
   "jest": {
