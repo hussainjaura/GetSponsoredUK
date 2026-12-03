@@ -12,3 +12,14 @@ export async function getHealth() {
 }
 
 export default api;
+
+// looks up companies on the sponsor register by name:
+export async function searchSponsors(query) {
+  const res = await api.get("/api/sponsors/search", { params: { q: query } });
+  return res.data;
+}
+
+// pulls our { error: { message } } shape out of a failed request:
+export function getErrorMessage(err) {
+  return err.response?.data?.error?.message || "Couldn't reach the server, please try again";
+}

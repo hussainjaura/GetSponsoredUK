@@ -19,7 +19,141 @@ body {
   margin: 0 auto;
 }
 
-.status {
-  font-size: 0.9rem;
+
+a {
+  color: #0b57d0;
+}
+
+h1 {
+  margin-bottom: 0.25rem;
+}
+
+.search-box {
+  margin: 1.5rem 0;
+}
+
+.search-box label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+/* stacks on phones, sits side by side on wider screens: */
+.search-box__row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.search-box input,
+.search-box button {
+  font: inherit;
+  padding: 0.75rem;
+  border-radius: 8px;
+}
+
+.search-box input {
+  border: 1px solid #888;
+  flex: 1;
+}
+
+.search-box button {
+  border: none;
+  background: #0b57d0;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.search-box button:disabled {
+  background: #9aa7bd;
+  cursor: not-allowed;
+}
+
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #f5b400;
+  outline-offset: 2px;
+}
+
+.results h2 {
+  font-size: 1.1rem;
+}
+
+.result-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.result-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.result-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.result-card__place {
+  margin: 0.15rem 0 0;
   color: #555;
+}
+
+.result-card__status {
+  margin: 0.6rem 0;
+  font-weight: 600;
+}
+
+.result-card__status.is-yes {
+  color: #1b6b2f;
+}
+
+.result-card__status.is-maybe {
+  color: #8a4b00;
+}
+
+.result-card__details {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.result-card__details dt {
+  font-weight: 600;
+}
+
+.result-card__details dd {
+  margin: 0 0 0.4rem;
+  color: #333;
+}
+
+.message {
+  background: #fff;
+  border-left: 4px solid #888;
+  padding: 0.75rem 1rem;
+}
+
+.message--error {
+  border-left-color: #b3261e;
+  color: #b3261e;
+}
+
+.disclaimer {
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  color: #444;
+  border-top: 1px solid #ddd;
+  padding-top: 1rem;
+}
+
+@media (min-width: 600px) {
+  .search-box__row {
+    flex-direction: row;
+  }
 }
