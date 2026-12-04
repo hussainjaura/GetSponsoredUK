@@ -21,15 +21,24 @@ model Sponsor {
 }
 
 model Occupation {
-  socCode        String   @id
-  title          String
+  socCode          String    @id
+  title            String
   // example job titles used to match what people paste in:
-  relatedTitles  String[]
-  eligible       Boolean
-  goingRate      Int
-  newEntrantRate Int?
-  effectiveFrom  DateTime
-  sourceUrl      String
+  relatedTitles    String[]
+  eligible         Boolean
+  // set when the job is only open until a certain date:
+  eligibleUntil    DateTime?
+  eligibilityNote  String?
+  // empty for nhs and teaching jobs, they follow national pay scales:
+  goingRate        Int?
+  newEntrantRate   Int?
+  nationalPayScale Boolean   @default(false)
+  // set while the job is on the immigration salary list, which has a lower threshold:
+  salaryListUntil  DateTime?
+  salaryListNote   String?
+  // date gov.uk last updated the page this came from:
+  effectiveFrom    DateTime
+  sourceUrl        String
 }
 
 model Threshold {

@@ -11,7 +11,8 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:studio": "prisma studio",
-    "import:sponsors": "node --env-file-if-exists=.env src/jobs/runImportLocal.js"
+    "import:sponsors": "node --env-file-if-exists=.env src/jobs/runImportLocal.js",
+    "import:salaries": "node --env-file-if-exists=.env src/jobs/runSalaryImportLocal.js"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
