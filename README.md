@@ -53,6 +53,8 @@ Other scripts:
 | `npm run dev:server` | API only, restarts on file changes |
 | `npm run dev:client` | client only |
 | `npm test` | runs the server tests |
+| `npm run import:sponsors -w server` | loads the latest sponsor register into the database |
+| `npm run import:salaries -w server` | loads the latest salary thresholds and occupation codes |
 | `npm run lint` | runs ESLint on client and server |
 | `npm run build` | builds the client into `client/dist` |
 
@@ -61,6 +63,8 @@ Other scripts:
 | Method | Route | Purpose |
 |---|---|---|
 | GET | `/api/health` | health check |
+| GET | `/api/sponsors/search?q=` | finds licensed sponsors by company name |
+| GET | `/api/occupations/suggest?title=` | suggests occupation codes for a job title |
 
 Errors always come back as `{ "error": { "message", "code" } }`.
 
