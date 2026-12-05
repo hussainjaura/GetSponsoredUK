@@ -10,3 +10,14 @@ export const searchLimiter = rateLimit({
     error: { message: "Too many searches, please wait a minute and try again", code: "RATE_LIMITED" },
   },
 });
+
+// pasted job ads are much bigger than a search, so we allow fewer per minute:
+export const checkLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 30,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: {
+    error: { message: "Too many checks, please wait a minute and try again", code: "RATE_LIMITED" },
+  },
+});
