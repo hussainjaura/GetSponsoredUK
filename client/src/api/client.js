@@ -23,3 +23,9 @@ export async function searchSponsors(query) {
 export function getErrorMessage(err) {
   return err.response?.data?.error?.message || "Couldn't reach the server, please try again";
 }
+
+// sends a pasted job ad and gets back the company, job title, salary and location we found:
+export async function readJobAd(text) {
+  const res = await api.post("/api/check/job-ad", { text });
+  return res.data;
+}

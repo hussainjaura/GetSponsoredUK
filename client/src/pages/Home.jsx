@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import SearchBox from "../components/SearchBox.jsx";
 import SponsorResultCard from "../components/SponsorResultCard.jsx";
 import Disclaimer from "../components/Disclaimer.jsx";
@@ -15,6 +16,10 @@ export default function Home() {
       </header>
 
       <SearchBox onSearch={search} loading={loading} />
+
+      <p className="job-ad-link">
+        Looking at a job? <Link to="/check-job-ad">Paste the job ad instead</Link> and we’ll pull out the company and salary.
+      </p>
 
       {/* aria-live so screen readers hear the results arrive: */}
       <section aria-live="polite" className="results">

@@ -71,6 +71,7 @@ h1 {
 }
 
 input:focus-visible,
+textarea:focus-visible,
 button:focus-visible,
 a:focus-visible {
   outline: 3px solid #f5b400;
@@ -150,6 +151,70 @@ a:focus-visible {
   color: #444;
   border-top: 1px solid #ddd;
   padding-top: 1rem;
+}
+
+.hint {
+  margin: 0.2rem 0 0.4rem;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.job-ad-form,
+.job-ad-fields {
+  margin: 1.5rem 0;
+}
+
+.job-ad-form label,
+.field label {
+  display: block;
+  font-weight: 600;
+}
+
+.job-ad-form textarea,
+.field input {
+  width: 100%;
+  font: inherit;
+  padding: 0.75rem;
+  border: 1px solid #888;
+  border-radius: 8px;
+}
+
+.job-ad-form textarea {
+  resize: vertical;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.job-ad-fields h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0;
+}
+
+/* the job ad page buttons look like the search button: */
+.job-ad-form button,
+.job-ad-fields button {
+  margin-top: 0.75rem;
+  width: 100%;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 8px;
+  background: #0b57d0;
+  color: #fff;
+  cursor: pointer;
+}
+
+.job-ad-form button:disabled,
+.job-ad-fields button:disabled {
+  background: #9aa7bd;
+  cursor: not-allowed;
+}
+
+.job-ad-fields .message {
+  margin-bottom: 0;
 }
 
 @media (min-width: 600px) {
