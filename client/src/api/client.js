@@ -29,3 +29,15 @@ export async function readJobAd(text) {
   const res = await api.post("/api/check/job-ad", { text });
   return res.data;
 }
+
+// gets the official job codes that best match a job title:
+export async function suggestOccupations(title) {
+  const res = await api.get("/api/occupations/suggest", { params: { title } });
+  return res.data;
+}
+
+// runs the full check on the fields the user confirmed and gets back the verdict and reasons:
+export async function checkVerdict(details) {
+  const res = await api.post("/api/check/verdict", details);
+  return res.data;
+}

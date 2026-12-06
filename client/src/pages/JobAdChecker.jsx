@@ -2,14 +2,23 @@ import { Link } from "react-router-dom";
 import JobAdForm from "../components/JobAdForm.jsx";
 import JobAdFields from "../components/JobAdFields.jsx";
 import SponsorResultCard from "../components/SponsorResultCard.jsx";
+import VerdictForm from "../components/VerdictForm.jsx";
+import ResultCard from "../components/ResultCard.jsx";
 import Disclaimer from "../components/Disclaimer.jsx";
 import useJobAdReader from "../hooks/useJobAdReader.js";
 import useSponsorSearch from "../hooks/useSponsorSearch.js";
+import useVerdict from "../hooks/useVerdict.js";
 
 export default function JobAdChecker() {
   const { fields, salaryInfo, salaryCompetitive, loading, error, read, updateField } = useJobAdReader();
   const sponsors = useSponsorSearch();
+  const verdict = useVerdict();
   const noMatches = sponsors.searchedFor && !sponsors.loading && sponsors.results.length === 0;
+
+  function handleFieldChange(name, value) {
+    updateField(name, value);
+    verdict.clear();
+  }
 
   return (
     <main className="container">
@@ -29,10 +38,15 @@ export default function JobAdChecker() {
             fields={fields}
             salaryInfo={salaryInfo}
             salaryCompetitive={salaryCompetitive}
-            onChange={updateField}
+            onChange={handleFieldChange}
             onCheckCompany={() => sponsors.search(fields.companyName.trim())}
           />
         )}
+
+        {fields && <VerdictForm fields={fields} onCheck={verdict.check} loading={verdict.loading} />}
+
+        {verdict.error && <p className="message message--error">{verdict.error}</p>}
+        {verdict.result && <ResultCard result={verdict.result} />}
 
         {sponsors.error && <p className="message message--error">{sponsors.error}</p>}
 
