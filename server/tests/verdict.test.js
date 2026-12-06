@@ -49,7 +49,7 @@ describe("decideVerdict", () => {
     const result = verdictFor();
     expect(result.verdict).toBe("likely");
     expect(levels(result)).toEqual(["ok", "ok", "ok"]);
-    expect(result.reasons[0].text).toContain("(Worker (A rating))");
+    expect(result.reasons[0].text).toBe("Barclays Bank UK PLC is a licensed Skilled Worker sponsor (A rating).");
     expect(result.reasons[2].text).toBe("£60,000 meets the £54,700 needed for this job (standard rate).");
   });
 

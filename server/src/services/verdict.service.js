@@ -34,7 +34,9 @@ function sponsorReasons(companyName, match) {
   } else if (rating && rating.includes("B rating")) {
     reasons.push(warn(`${sponsor.organisationName} has a B rating, which usually means it can't take on new sponsored workers until it's back to an A rating.`));
   } else {
-    reasons.push(ok(`${sponsor.organisationName} is a licensed Skilled Worker sponsor${rating ? ` (${rating})` : ""}.`));
+    // "Worker (A rating)" reads better as just "A rating":
+    const grade = rating?.match(/\((.+ rating)\)/)?.[1];
+    reasons.push(ok(`${sponsor.organisationName} is a licensed Skilled Worker sponsor${grade ? ` (${grade})` : ""}.`));
   }
   return reasons;
 }
