@@ -277,3 +277,95 @@ a:focus-visible {
   background: #9aa7bd;
   cursor: not-allowed;
 }
+
+.verdict-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-left: 6px solid #888;
+  border-radius: 10px;
+  padding: 1rem;
+  margin: 1.5rem 0;
+}
+
+.verdict-card--likely {
+  border-left-color: #1b6b2f;
+}
+
+.verdict-card--check {
+  border-left-color: #c26a00;
+}
+
+.verdict-card--unlikely {
+  border-left-color: #b3261e;
+}
+
+.verdict-card h2 {
+  margin: 0;
+  font-size: 1rem;
+  color: #555;
+}
+
+.verdict-card h3 {
+  font-size: 1rem;
+  margin: 1rem 0 0.25rem;
+}
+
+.verdict-badge {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.verdict-badge--likely {
+  color: #1b6b2f;
+}
+
+.verdict-badge--check {
+  color: #8a4b00;
+}
+
+.verdict-badge--unlikely {
+  color: #b3261e;
+}
+
+.verdict-card__reasons {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.verdict-card__reasons li {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.verdict-card__details {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.verdict-card__details dt {
+  font-weight: 600;
+}
+
+.verdict-card__details dd {
+  margin: 0 0 0.4rem;
+  color: #333;
+}
+
+.verdict-card__sources {
+  font-size: 0.9rem;
+  margin: 1rem 0 0.25rem;
+}
+
+/* read out by screen readers but not shown: */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
