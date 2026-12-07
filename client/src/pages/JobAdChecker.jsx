@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import JobAdForm from "../components/JobAdForm.jsx";
 import JobAdFields from "../components/JobAdFields.jsx";
 import SponsorResultCard from "../components/SponsorResultCard.jsx";
@@ -22,9 +21,6 @@ export default function JobAdChecker() {
 
   return (
     <main className="container">
-      <p>
-        <Link to="/">← Search by company name instead</Link>
-      </p>
       <h1>Check a job ad</h1>
       <p>Paste a job ad and we’ll pull out the company, job title and salary for you.</p>
 
