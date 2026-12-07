@@ -369,3 +369,9 @@ a:focus-visible {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+.data-dates {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  color: #555;
+}

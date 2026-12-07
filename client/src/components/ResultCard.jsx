@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import VerdictBadge from "./VerdictBadge.jsx";
+import DataDates from "./DataDates.jsx";
 
 const gbp = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 });
 
@@ -89,6 +90,7 @@ export default function ResultCard({ result }) {
         <a href="https://www.gov.uk/skilled-worker-visa/your-job">Skilled Worker salary rules</a>
       </p>
       <p className="hint">This is guidance only, not immigration advice. Always confirm with the employer.</p>
+      <DataDates />
     </section>
   );
 }

@@ -41,3 +41,9 @@ export async function checkVerdict(details) {
   const res = await api.post("/api/check/verdict", details);
   return res.data;
 }
+
+// gets when the sponsor register and salary rules were last updated:
+export async function getMeta() {
+  const res = await api.get("/api/meta");
+  return res.data;
+}

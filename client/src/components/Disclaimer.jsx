@@ -1,3 +1,5 @@
+import DataDates from "./DataDates.jsx";
+
 export default function Disclaimer() {
   return (
     <aside className="disclaimer">
@@ -12,6 +14,7 @@ export default function Disclaimer() {
         </a>{" "}
         · <a href="https://www.gov.uk/skilled-worker-visa">Skilled Worker visa guidance</a>
       </p>
+      <DataDates />
     </aside>
   );
 }

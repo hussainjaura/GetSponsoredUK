@@ -6,6 +6,7 @@ import healthRoutes from "./routes/health.routes.js";
 import sponsorRoutes from "./routes/sponsors.routes.js";
 import occupationRoutes from "./routes/occupations.routes.js";
 import checkRoutes from "./routes/check.routes.js";
+import metaRoutes from "./routes/meta.routes.js";
 import notFound from "./middleware/notFound.js";
 import errorHandler from "./middleware/errorHandler.js";
 
@@ -24,6 +25,7 @@ app.use("/api/health", healthRoutes);
 app.use("/api/sponsors", sponsorRoutes);
 app.use("/api/occupations", occupationRoutes);
 app.use("/api/check", checkRoutes);
+app.use("/api/meta", metaRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
