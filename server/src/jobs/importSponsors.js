@@ -1,4 +1,5 @@
 import prisma from "../config/prisma.js";
+import { runJob } from "./runJob.js";
 import { fetchLatestCsvUrl, parseRegister } from "../services/sponsorRegister.service.js";
 
 // 5000 rows x 7 columns stays well under postgres' limit on query parameters:
@@ -47,9 +48,9 @@ export async function runImport({ db = prisma, fetchFn = fetch, getCsvUrl = fetc
   return { rowsImported: record.rowsImported, source: csvUrl, importedAt: record.importedAt };
 }
 
-// entry point for the eventbridge lambda:
-export async function handler() {
-  const result = await runImport();
-  console.log(JSON.stringify({ message: "sponsor import finished", ...result }));
-  return result;
+// entry point for the daily eventbridge lambda:
+export async function handler(event, context) {
+  // the db pool stays open between runs, so lambda shouldn't wait for it to close:
+  if (context) context.callbackWaitsForEmptyEventLoop = false;
+  return runJob("import-sponsors", () => runImport());
 }

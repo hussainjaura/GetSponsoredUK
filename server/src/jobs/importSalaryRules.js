@@ -1,4 +1,5 @@
 import prisma from "../config/prisma.js";
+import { runJob } from "./runJob.js";
 import {
   PAGES,
   fetchRulesPage,
@@ -48,4 +49,10 @@ export async function runSalaryImport({ db = prisma, fetchPage = fetchRulesPage 
   ]);
 
   return { thresholds: thresholds.length, occupations: occupations.length };
+}
+
+// entry point for the weekly eventbridge lambda, the rules change far less often than the register:
+export async function handler(event, context) {
+  if (context) context.callbackWaitsForEmptyEventLoop = false;
+  return runJob("import-salary-rules", () => runSalaryImport());
 }
