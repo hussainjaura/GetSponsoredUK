@@ -1,0 +1,112 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: GetSponsoredUK api and daily data imports
+
+# secrets are passed in at deploy time, never stored in this file:
+Parameters:
+  DatabaseUrl:
+    Type: String
+    NoEcho: true
+    Description: pooled neon connection string
+  CorsOrigin:
+    Type: String
+    Description: comma separated frontends allowed to call the api, e.g. the amplify domain
+  LogRetentionDays:
+    Type: Number
+    Default: 14
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    # arm is cheaper per ms and the free tier covers both:
+    Architectures:
+      - arm64
+    Handler: index.handler
+    Environment:
+      Variables:
+        NODE_ENV: production
+        NODE_OPTIONS: --enable-source-maps
+        DATABASE_URL: !Ref DatabaseUrl
+        CORS_ORIGIN: !Ref CorsOrigin
+
+Resources:
+  # http api is the cheap api gateway option, throttled so a flood can't run up a bill:
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 50
+        ThrottlingRateLimit: 20
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: server/dist/api
+      MemorySize: 512
+      Timeout: 15
+      LoggingConfig:
+        LogGroup: !Ref ApiLogs
+      Events:
+        Api:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /{proxy+}
+            Method: ANY
+
+  # the register has 140k+ rows, so this one gets more memory and the full 15 minutes:
+  ImportSponsorsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: server/dist/import-sponsors
+      MemorySize: 1024
+      Timeout: 900
+      LoggingConfig:
+        LogGroup: !Ref ImportSponsorsLogs
+      Events:
+        Daily:
+          Type: ScheduleV2
+          Properties:
+            ScheduleExpression: cron(0 5 * * ? *)
+            ScheduleExpressionTimezone: Europe/London
+            RetryPolicy:
+              MaximumRetryAttempts: 1
+
+  # the immigration rules change a few times a year, so weekly is plenty:
+  ImportSalaryRulesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: server/dist/import-salary-rules
+      MemorySize: 512
+      Timeout: 120
+      LoggingConfig:
+        LogGroup: !Ref ImportSalaryRulesLogs
+      Events:
+        Weekly:
+          Type: ScheduleV2
+          Properties:
+            ScheduleExpression: cron(30 5 ? * MON *)
+            ScheduleExpressionTimezone: Europe/London
+            RetryPolicy:
+              MaximumRetryAttempts: 1
+
+  # keeps logs for a couple of weeks instead of forever:
+  ApiLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: !Ref LogRetentionDays
+
+  ImportSponsorsLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: !Ref LogRetentionDays
+
+  ImportSalaryRulesLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: !Ref LogRetentionDays
+
+Outputs:
+  ApiUrl:
+    Description: set this as VITE_API_URL in amplify
+    Value: !Sub https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com
