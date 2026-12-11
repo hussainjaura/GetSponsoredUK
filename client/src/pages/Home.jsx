@@ -3,8 +3,10 @@ import SearchBox from "../components/SearchBox.jsx";
 import SponsorResultCard from "../components/SponsorResultCard.jsx";
 import Disclaimer from "../components/Disclaimer.jsx";
 import useSponsorSearch from "../hooks/useSponsorSearch.js";
+import usePageTitle from "../hooks/usePageTitle.js";
 
 export default function Home() {
+  usePageTitle();
   const { results, searchedFor, loading, error, search } = useSponsorSearch();
   const noMatches = searchedFor && !loading && results.length === 0;
 

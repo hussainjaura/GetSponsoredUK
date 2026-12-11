@@ -7,8 +7,10 @@ import Disclaimer from "../components/Disclaimer.jsx";
 import useJobAdReader from "../hooks/useJobAdReader.js";
 import useSponsorSearch from "../hooks/useSponsorSearch.js";
 import useVerdict from "../hooks/useVerdict.js";
+import usePageTitle from "../hooks/usePageTitle.js";
 
 export default function JobAdChecker() {
+  usePageTitle("Check a job ad");
   const { fields, salaryInfo, salaryCompetitive, loading, error, read, updateField } = useJobAdReader();
   const sponsors = useSponsorSearch();
   const verdict = useVerdict();

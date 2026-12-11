@@ -1,5 +1,6 @@
 import Disclaimer from "../components/Disclaimer.jsx";
 import useMeta from "../hooks/useMeta.js";
+import usePageTitle from "../hooks/usePageTitle.js";
 
 const gbp = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 });
 
@@ -9,6 +10,7 @@ function Amount({ value }) {
 }
 
 export default function About() {
+  usePageTitle("About and FAQ");
   const amounts = useMeta()?.thresholds.amounts || {};
 
   return (
