@@ -9,7 +9,7 @@ export default function Home() {
   const noMatches = searchedFor && !loading && results.length === 0;
 
   return (
-    <main className="container">
+    <main id="main" tabIndex={-1} className="container">
       <header>
         <h1>GetSponsoredUK</h1>
         <p>Check in seconds if a UK company is a licensed sponsor for the Skilled Worker visa. Free, always.</p>

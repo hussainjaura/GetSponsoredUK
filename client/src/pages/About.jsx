@@ -12,7 +12,7 @@ export default function About() {
   const amounts = useMeta()?.thresholds.amounts || {};
 
   return (
-    <main className="container about">
+    <main id="main" tabIndex={-1} className="container about">
       <h1>About GetSponsoredUK</h1>
       <p>
         GetSponsoredUK is a free tool for international students and graduates in the UK. It helps you check, before you

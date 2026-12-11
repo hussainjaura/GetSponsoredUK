@@ -379,11 +379,45 @@ a:focus-visible {
 .site-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
+  gap: 0 1.1rem;
   max-width: 40rem;
   margin: 0 auto;
-  padding: 0.75rem 1rem 0;
+  padding: 0.25rem 1rem 0;
   font-size: 0.9rem;
+}
+
+/* taller links so they're easy to tap on a phone: */
+.site-nav a {
+  display: inline-block;
+  padding: 0.6rem 0;
+  white-space: nowrap;
+}
+
+/* hidden until a keyboard user tabs to it: */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  background: #fff;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* long legal names like "... international holdings limited" wrap instead of pushing the page sideways: */
+.result-card h3,
+.result-card__details dd,
+.verdict-card__details dd {
+  overflow-wrap: anywhere;
+}
+
+/* stops the focus outline sitting on the whole page when the skip link jumps to it: */
+main:focus {
+  outline: none;
 }
 
 .site-nav a.active {

@@ -7,7 +7,7 @@ export default function SiteNav() {
         Search a company
       </NavLink>
       <NavLink to="/check-job-ad">Check a job ad</NavLink>
-      <NavLink to="/about">About &amp; FAQ</NavLink>
+      <NavLink to="/about">About</NavLink>
     </nav>
   );
 }

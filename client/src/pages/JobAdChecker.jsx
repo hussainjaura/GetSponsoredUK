@@ -20,7 +20,7 @@ export default function JobAdChecker() {
   }
 
   return (
-    <main className="container">
+    <main id="main" tabIndex={-1} className="container">
       <h1>Check a job ad</h1>
       <p>Paste a job ad and we’ll pull out the company, job title and salary for you.</p>
 

@@ -7,6 +7,9 @@ import SiteNav from "./components/SiteNav.jsx";
 export default function App() {
   return (
     <BrowserRouter>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <SiteNav />
       <Routes>
         <Route path="/" element={<Home />} />
