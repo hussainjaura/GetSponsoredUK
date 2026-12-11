@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import SearchBox from "../components/SearchBox.jsx";
 import SponsorResultCard from "../components/SponsorResultCard.jsx";
 import Disclaimer from "../components/Disclaimer.jsx";
+import HowItWorks from "../components/HowItWorks.jsx";
 import useSponsorSearch from "../hooks/useSponsorSearch.js";
 import usePageTitle from "../hooks/usePageTitle.js";
 
@@ -19,9 +20,12 @@ export default function Home() {
 
       <SearchBox onSearch={search} loading={loading} />
 
-      <p className="job-ad-link">
-        Looking at a job? <Link to="/check-job-ad">Paste the job ad instead</Link> and we’ll pull out the company and salary.
-      </p>
+      <div className="job-ad-link">
+        <p>Looking at a job? Paste the ad and we’ll check the company, the job and the salary in one go.</p>
+        <Link className="button-secondary" to="/check-job-ad">
+          Paste a job ad
+        </Link>
+      </div>
 
       {/* aria-live so screen readers hear the results arrive: */}
       <section aria-live="polite" className="results">
@@ -47,6 +51,9 @@ export default function Home() {
           </>
         )}
       </section>
+
+      {/* only shown before a search so results stay near the top on phones: */}
+      {!searchedFor && <HowItWorks />}
 
       <Disclaimer />
     </main>

@@ -440,3 +440,47 @@ main:focus {
 .about details ul {
   margin: 0.6rem 0 0;
 }
+
+.job-ad-link p {
+  margin: 0 0 0.5rem;
+}
+
+/* outlined button for the second most important action on a page: */
+.button-secondary {
+  display: block;
+  text-align: center;
+  font-weight: 600;
+  padding: 0.75rem;
+  border: 2px solid #0b57d0;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.how-it-works {
+  margin-top: 2rem;
+}
+
+.how-it-works h2 {
+  font-size: 1.1rem;
+}
+
+.how-it-works ol {
+  padding-left: 1.25rem;
+  margin: 0;
+}
+
+.how-it-works li {
+  margin-bottom: 0.75rem;
+}
+
+.how-it-works p {
+  margin: 0.2rem 0 0;
+  color: #333;
+}
+
+@media (min-width: 600px) {
+  .button-secondary {
+    display: inline-block;
+    padding: 0.6rem 1.25rem;
+  }
+}
