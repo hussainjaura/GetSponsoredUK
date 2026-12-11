@@ -7,9 +7,21 @@ A free web app that helps international students and graduates in the UK check, 
 
 > This is guidance only, not immigration advice. Always confirm with the employer and the official [gov.uk guidance](https://www.gov.uk/skilled-worker-visa).
 
+<p>
+  <img src="docs/screenshots/search.png" alt="company search on a phone showing Barclays Bank UK PLC as a licensed Skilled Worker sponsor" width="260">
+  <img src="docs/screenshots/verdict.png" alt="job ad verdict card saying check further because the salary is just under the new entrant rate" width="260">
+</p>
+
 ## Status
 
-The V1 features (sponsor search, job ad checker, verdict, about page) work locally. AWS deploy config is in place and the first deploy is next.
+V1 is feature complete: sponsor search, the job ad checker with the verdict, the about and FAQ page, and a not found page. Every page has been checked at phone width (375px) and on desktop. The AWS deploy config is ready and the first deploy is next.
+
+## How it works
+
+1. **Sponsor check:** the company name is normalised (case, punctuation, "Ltd" vs "Limited", "&" vs "and") and matched against the sponsor register in Postgres with `pg_trgm`, so short names and small typos still find the right company.
+2. **Job ad reader:** plain regex and keyword rules pull the company, job title, location and salary out of a pasted ad. No AI calls, so it costs nothing to run. The user can fix anything it gets wrong.
+3. **Occupation and salary check:** the job title is matched to official occupation codes, then the salary is compared with the general threshold and the going rate, using the new entrant or immigration salary list rate when they help.
+4. **Verdict:** a pure function turns those three checks into likely, check further or unlikely, with a plain reason for each part. If any lookup fails the user still gets an answer with what we know.
 
 ## Tech stack
 
@@ -25,6 +37,7 @@ The V1 features (sponsor search, job ad checker, verdict, about page) work local
 client/          react + vite frontend
   src/api/       axios instance and api calls
   src/...        components, pages, context, hooks, utils
+docs/screenshots readme images
 server/          express api
   src/app.js     express app (no listen, reused by tests and lambda)
   src/local.js   starts the server for local dev
@@ -32,7 +45,8 @@ server/          express api
   src/jobs/      sponsor and salary rules imports (also lambda handlers)
   scripts/       lambda build script
   src/routes/    route files
-  src/middleware error handler, 404
+  src/services/  the actual logic (search, job ad reader, salary check, verdict)
+  src/middleware error handler, 404, validation, rate limits
   src/config/    env loading
   tests/         jest + supertest
 ```
@@ -102,10 +116,13 @@ Run `npm run db:deploy -w server` before deploying whenever there are new migrat
 | Method | Route | Purpose |
 |---|---|---|
 | GET | `/api/health` | health check |
-| GET | `/api/sponsors/search?q=` | finds licensed sponsors by company name |
+| GET | `/api/sponsors/search?q=` | finds licensed sponsors by company name (top 10, best match first) |
 | GET | `/api/occupations/suggest?title=` | suggests occupation codes for a job title |
+| POST | `/api/check/job-ad` | body `{ text }`, returns the company, job title, location and salary found in the ad |
+| POST | `/api/check/verdict` | body `{ companyName, jobTitle, salary, socCode?, isNewEntrant }`, returns `{ verdict, reasons, sponsor, occupation, salary, salaryComparison }` |
+| GET | `/api/meta` | when the sponsor register was last imported and the current salary thresholds |
 
-Errors always come back as `{ "error": { "message", "code" } }`.
+Errors always come back as `{ "error": { "message", "code" } }`. The search and check routes are rate limited per IP.
 
 ## Data sources
 
