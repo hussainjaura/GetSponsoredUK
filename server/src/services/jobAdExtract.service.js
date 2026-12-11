@@ -2,8 +2,9 @@ import { parseSalary, saysCompetitive } from "./salaryParser.service.js";
 
 const MAX_FIELD_LENGTH = 100;
 
-// headings that start with "about" but aren't the company:
-const NOT_A_COMPANY = /^(the\s+)?(role|job|position|you|us|team|opportunity|this|company|what|benefits)\b/i;
+// about headings and sentence starts like "we are hiring" or "our client is looking for" that aren't the company:
+const NOT_A_COMPANY =
+  /^(the\s+)?(role|job|position|you|us|team|opportunity|this|company|what|benefits|we|our|they|their|i|my|your|client)\b/i;
 
 const UK_PLACES = [
   "London", "Manchester", "Birmingham", "Leeds", "Glasgow", "Edinburgh", "Liverpool", "Bristol",

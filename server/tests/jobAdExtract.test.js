@@ -53,6 +53,14 @@ describe("extractJobAd", () => {
     const ad = "Marketing Assistant\nAbout the role\nYou will help our team.\nAbout Ocado Group\nWe sell groceries online.";
     expect(extractJobAd(ad).companyName).toBe("Ocado Group");
   });
+
+  it("doesn't take we or our client as the company name", () => {
+    const ad = "Graduate Software Developer\nBarclays Execution Services Limited\nWe are looking for a graduate developer.";
+    expect(extractJobAd(ad).companyName).toBe("Barclays Execution Services Limited");
+
+    const recruiterAd = "Junior Data Analyst\nOur client is looking for a junior analyst in Leeds.";
+    expect(extractJobAd(recruiterAd).companyName).toBeNull();
+  });
 });
 
 describe("POST /api/check/job-ad", () => {
