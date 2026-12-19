@@ -1,0 +1,6 @@
+{
+  "BudgetName": "getsponsoreduk-monthly",
+  "BudgetType": "COST",
+  "TimeUnit": "MONTHLY",
+  "BudgetLimit": { "Amount": "1", "Unit": "USD" }
+}

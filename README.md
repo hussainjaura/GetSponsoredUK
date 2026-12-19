@@ -100,7 +100,7 @@ npm run build:lambda
 sam deploy --guided
 ```
 
-`--guided` asks for a stack name, a region (e.g. `eu-west-2`), `DatabaseUrl`, `CorsOrigin` and `AlertEmail`, and lets you keep the defaults for the rest. Use `http://localhost:5173` for `CorsOrigin` the first time, then redeploy with the Amplify domain added once you have it (comma separated). The `ApiUrl` output is the api address. SAM saves your answers to `samconfig.toml`, which is gitignored because it can hold the database url.
+`--guided` asks for a stack name, a region (we use `eu-north-1`, the region our AWS account is limited to, next to the Amplify app), `DatabaseUrl`, `CorsOrigin` and `AlertEmail`, and lets you keep the defaults for the rest. Use `http://localhost:5173` for `CorsOrigin` the first time, then redeploy with the Amplify domain added once you have it (comma separated). The `ApiUrl` output is the api address. SAM saves your answers to `samconfig.toml`, which is gitignored because it can hold the database url.
 
 Run `npm run db:deploy -w server` before deploying whenever there are new migrations.
 
@@ -116,6 +116,12 @@ The stack sets up its own alerts, all inside the free tier, and they all email `
 | Sponsor import errors | the daily register import fails, so the sponsor data is going stale |
 | Salary rules import errors | the weekly salary rules import fails |
 | Api traffic spike | the api gets more than 25,000 requests in a day (change with `DailyRequestAlarm`) |
+
+The two budget alerts aren't in `template.yaml` because CloudFormation can't create budgets in every region (including `eu-north-1`). Make the budget once by hand: copy `infra/budget-alerts.json`, swap `ALERT_EMAIL` for your email, then run:
+
+```bash
+aws budgets create-budget --account-id <your account id> --budget file://infra/budget.json --notifications-with-subscribers file://path/to/your-budget-alerts.json
+```
 
 After the first deploy you get an email from AWS Notifications. **Click the confirm link in it**, or the alarm emails never arrive. Budget emails come from AWS Budgets and need no confirming.
 

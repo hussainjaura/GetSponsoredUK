@@ -18,10 +18,6 @@ Parameters:
     Type: String
     Description: where cost and error alerts get emailed
     AllowedPattern: ".+@.+"
-  MonthlyBudgetUsd:
-    Type: Number
-    Default: 1
-    Description: monthly spend we never expect to reach, the alerts fire well before it
   DailyRequestAlarm:
     Type: Number
     Default: 25000
@@ -208,36 +204,7 @@ Resources:
       AlarmActions:
         - !Ref AlertsTopic
 
-  # budgets are free to set up, this emails as soon as anything at all gets charged:
-  CostBudget:
-    Type: AWS::Budgets::Budget
-    Properties:
-      Budget:
-        BudgetName: getsponsoreduk-monthly
-        BudgetType: COST
-        TimeUnit: MONTHLY
-        BudgetLimit:
-          Amount: !Ref MonthlyBudgetUsd
-          Unit: USD
-      NotificationsWithSubscribers:
-        # 1% of the default $1 is one cent, so any real charge trips it:
-        - Notification:
-            NotificationType: ACTUAL
-            ComparisonOperator: GREATER_THAN
-            Threshold: 1
-            ThresholdType: PERCENTAGE
-          Subscribers:
-            - SubscriptionType: EMAIL
-              Address: !Ref AlertEmail
-        # warns early if this month is on track to go past the budget:
-        - Notification:
-            NotificationType: FORECASTED
-            ComparisonOperator: GREATER_THAN
-            Threshold: 100
-            ThresholdType: PERCENTAGE
-          Subscribers:
-            - SubscriptionType: EMAIL
-              Address: !Ref AlertEmail
+  # the cost budget lives in infra/budget.json because cloudformation can't make budgets in every region:
 
 Outputs:
   ApiUrl:
