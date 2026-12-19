@@ -85,12 +85,12 @@ React (Amplify) -> API Gateway HTTP API -> Lambda (Express) -> Neon Postgres
 EventBridge Scheduler -> import Lambdas -> Neon Postgres
 ```
 
-- `template.yaml` is an AWS SAM template with the api lambda, the http api (throttled), the daily sponsor import (05:00 UK time), the weekly salary rules import (Mondays 05:30) and log groups that keep 14 days of logs.
+- `template.yaml` is an AWS SAM template with the api lambda, the http api (throttled), the daily sponsor import (05:00 UK time), the weekly salary rules import (Mondays 05:30), log groups that keep 14 days of logs and the cost and error alerts below.
 - `amplify.yml` tells Amplify how to build the client from this repo.
 
 ### What you need first
 
-1. An AWS account with billing alerts on, and the AWS CLI + SAM CLI installed and logged in (`aws configure`).
+1. An AWS account and the AWS CLI + SAM CLI installed and logged in (`aws configure`). If the account was made after 15 July 2025, pick the **Free plan** when signing up: it runs on credits and AWS can't charge the card at all unless you upgrade.
 2. The Neon pooled connection string (the same `DATABASE_URL` as `server/.env`).
 
 ### Deploy the api and jobs
@@ -100,9 +100,26 @@ npm run build:lambda
 sam deploy --guided
 ```
 
-`--guided` asks for a stack name, a region (e.g. `eu-west-2`), `DatabaseUrl` and `CorsOrigin`. Use `http://localhost:5173` for `CorsOrigin` the first time, then redeploy with the Amplify domain added once you have it (comma separated). The `ApiUrl` output is the api address. SAM saves your answers to `samconfig.toml`, which is gitignored because it can hold the database url.
+`--guided` asks for a stack name, a region (e.g. `eu-west-2`), `DatabaseUrl`, `CorsOrigin` and `AlertEmail`, and lets you keep the defaults for the rest. Use `http://localhost:5173` for `CorsOrigin` the first time, then redeploy with the Amplify domain added once you have it (comma separated). The `ApiUrl` output is the api address. SAM saves your answers to `samconfig.toml`, which is gitignored because it can hold the database url.
 
 Run `npm run db:deploy -w server` before deploying whenever there are new migrations.
+
+### Staying free and getting alerts
+
+The stack sets up its own alerts, all inside the free tier, and they all email `AlertEmail`:
+
+| Alert | Fires when |
+| --- | --- |
+| Budget, actual spend | anything at all gets charged this month (1% of the $1 budget) |
+| Budget, forecast | AWS thinks this month will go past $1 |
+| Api errors | the api lambda crashes or times out in a 5 minute window |
+| Sponsor import errors | the daily register import fails, so the sponsor data is going stale |
+| Salary rules import errors | the weekly salary rules import fails |
+| Api traffic spike | the api gets more than 25,000 requests in a day (change with `DailyRequestAlarm`) |
+
+After the first deploy you get an email from AWS Notifications. **Click the confirm link in it**, or the alarm emails never arrive. Budget emails come from AWS Budgets and need no confirming.
+
+What it all costs on a normal month: nothing. Lambda's 1 million requests a month are free forever, alarms are free up to 10 (we use 4), budgets are free and SNS emails are free up to 1,000 a month. Amplify hosting and the http api are covered by the free tier or Free plan credits. The http api is also throttled to 20 requests a second so nobody can run up a bill. If a budget email ever arrives, check Billing > Bills in the console to see which service it was.
 
 ### Deploy the client
 
