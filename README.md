@@ -123,10 +123,11 @@ What it all costs on a normal month: nothing. Lambda's 1 million requests a mont
 
 ### Deploy the client
 
-1. In the Amplify console, create an app from this GitHub repo on `main`. It picks up `amplify.yml`.
-2. Add the environment variable `VITE_API_URL` = the `ApiUrl` output from above.
-3. Under Rewrites and redirects, add `</^[^.]+$|\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json|webp)$)([^.]+$)/>` -> `/index.html` (200) so page refreshes on routes like `/check-job-ad` work.
-4. Every push to `main` redeploys the client.
+1. In the Amplify console, create an app from this GitHub repo on `main`, tick "My app is a monorepo" and set the root to `client`. It picks up `amplify.yml`, and Amplify sets `AMPLIFY_MONOREPO_APP_ROOT=client` for you (add it under environment variables if it's missing, or the build fails).
+2. Leave the build instance on the default one, that's the one the free build minutes cover.
+3. Add the environment variable `VITE_API_URL` = the `ApiUrl` output from above.
+4. Under Rewrites and redirects, keep the default rule Amplify adds: `/<*>` -> `/index.html` with status `404-200`. Any path that isn't a real file gets `index.html`, so refreshing or sharing a link like `/check-job-ad` still loads the app and React Router shows the right page. Don't add a second catch all rule on top of it.
+5. Every push to `main` redeploys the client.
 
 ## API
 
