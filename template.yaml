@@ -22,6 +22,10 @@ Parameters:
     Type: Number
     Default: 1
     Description: monthly spend we never expect to reach, the alerts fire well before it
+  DailyRequestAlarm:
+    Type: Number
+    Default: 25000
+    Description: api requests in a day that count as a spike, about 750k a month which is still under the 1 million free lambda requests
 
 Globals:
   Function:
@@ -123,7 +127,7 @@ Resources:
         - Protocol: email
           Endpoint: !Ref AlertEmail
 
-  # the free tier covers 10 alarms, these use 3 of them:
+  # the free tier covers 10 alarms, we use 4 in total:
   ApiErrorsAlarm:
     Type: AWS::CloudWatch::Alarm
     Properties:
@@ -183,6 +187,25 @@ Resources:
       AlarmActions:
         - !Ref AlertsTopic
       OKActions:
+        - !Ref AlertsTopic
+
+  # catches a bot or a loop hammering the api long before it eats the free tier:
+  ApiTrafficSpikeAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: the api got more requests today than the free tier can take every day
+      Namespace: AWS/ApiGateway
+      MetricName: Count
+      Dimensions:
+        - Name: ApiId
+          Value: !Ref HttpApi
+      Statistic: Sum
+      Period: 86400
+      EvaluationPeriods: 1
+      Threshold: !Ref DailyRequestAlarm
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
         - !Ref AlertsTopic
 
   # budgets are free to set up, this emails as soon as anything at all gets charged:
