@@ -5,6 +5,8 @@ A free web app that helps international students and graduates in the UK check, 
 - Search a company against the Home Office Register of Licensed Sponsors.
 - Paste a job advert and get a plain-English verdict on the sponsor, the role and the salary.
 
+**Try it:** https://main.d38472lvwvu7iu.amplifyapp.com
+
 > This is guidance only, not immigration advice. Always confirm with the employer and the official [gov.uk guidance](https://www.gov.uk/skilled-worker-visa).
 
 <p>
@@ -14,7 +16,13 @@ A free web app that helps international students and graduates in the UK check, 
 
 ## Status
 
-V1 is feature complete: sponsor search, the job ad checker with the verdict, the about and FAQ page, and a not found page. Every page has been checked at phone width (375px) and on desktop. The AWS deploy config is ready and the first deploy is next.
+V1 is live on AWS: sponsor search, the job ad checker with the verdict, the about and FAQ page, and a not found page. Every page has been checked at phone width (375px) and on desktop.
+
+- Site: https://main.d38472lvwvu7iu.amplifyapp.com (Amplify, redeploys on every push to `main`)
+- Api: https://lz211bgzt4.execute-api.eu-north-1.amazonaws.com/api/health (Lambda + API Gateway in `eu-north-1`)
+- The sponsor register refreshes every day and the salary rules every Monday, both on EventBridge.
+
+Next up is V2, starting with a Chrome extension that shows the sponsor badge right on LinkedIn and Indeed job pages.
 
 ## How it works
 
