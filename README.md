@@ -38,6 +38,10 @@ client/          react + vite frontend
   src/api/       axios instance and api calls
   src/...        components, pages, context, hooks, utils
 docs/screenshots readme images
+extension/       chrome extension (manifest v3) for linkedin and indeed
+  src/content/   reads the company off the job page and draws the badge
+  src/shared/    calls the api and picks green, amber or red
+  tests/         jest tests
 server/          express api
   src/app.js     express app (no listen, reused by tests and lambda)
   src/local.js   starts the server for local dev
@@ -69,10 +73,10 @@ Other scripts:
 |---|---|
 | `npm run dev:server` | API only, restarts on file changes |
 | `npm run dev:client` | client only |
-| `npm test` | runs the server tests |
+| `npm test` | runs the server and extension tests |
 | `npm run import:sponsors -w server` | loads the latest sponsor register into the database |
 | `npm run import:salaries -w server` | loads the latest salary thresholds and occupation codes |
-| `npm run lint` | runs ESLint on client and server |
+| `npm run lint` | runs ESLint on the client, server and extension |
 | `npm run build` | builds the client into `client/dist` |
 | `npm run build:lambda` | bundles the api and import jobs into `server/dist` for lambda |
 
@@ -134,6 +138,26 @@ What it all costs on a normal month: nothing. Lambda's 1 million requests a mont
 3. Add the environment variable `VITE_API_URL` = the `ApiUrl` output from above.
 4. Under Rewrites and redirects, keep the default rule Amplify adds: `/<*>` -> `/index.html` with status `404-200`. Any path that isn't a real file gets `index.html`, so refreshing or sharing a link like `/check-job-ad` still loads the app and React Router shows the right page. Don't add a second catch all rule on top of it.
 5. Every push to `main` redeploys the client.
+
+## Chrome extension
+
+The extension puts a sponsor badge in the corner of LinkedIn and Indeed job pages. It reads the company name from the job you have open (nothing else, and it never loads other pages from those sites), asks our api, and shows:
+
+| Badge | Means |
+|---|---|
+| Green | the company is on the register as an A rated Skilled Worker sponsor |
+| Amber | close name match, a B rating, or licensed for other routes only, so check further |
+| Red | not on the register |
+
+It only checks the sponsor. "Check salary and role" opens the job ad checker on the website for the full verdict. Answers are cached for 12 hours so flicking between jobs doesn't hit the api.
+
+### Try it locally
+
+1. Open `chrome://extensions` and turn on Developer mode.
+2. Click **Load unpacked** and pick the `extension` folder.
+3. Open a job on LinkedIn or Indeed and the badge shows up bottom right.
+
+After changing the code, press the reload icon on the extension card and refresh the job page. The extension calls the live api, set in `extension/src/config.js` (keep it in step with `host_permissions` in `manifest.json`). Job sites change their markup often, so if the badge stops showing, the selectors in `extension/src/content/sites.js` are the first thing to check.
 
 ## API
 
