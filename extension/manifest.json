@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "GetSponsoredUK",
+  "version": "0.1.0",
+  "description": "Shows if the company on a LinkedIn or Indeed job is a licensed UK Skilled Worker sponsor.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://lz211bgzt4.execute-api.eu-north-1.amazonaws.com/*"],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  }
+}

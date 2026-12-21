@@ -15,6 +15,15 @@ export default [
     files: ["server/tests/**/*.js"],
     languageOptions: { globals: { ...globals.node, ...globals.jest } },
   },
+  // extension code runs in chrome, tests run in node with jest:
+  {
+    files: ["extension/src/**/*.js"],
+    languageOptions: { globals: { ...globals.browser, ...globals.webextensions } },
+  },
+  {
+    files: ["extension/tests/**/*.js"],
+    languageOptions: { globals: { ...globals.node, ...globals.jest } },
+  },
   // client code runs in the browser and uses jsx:
   {
     files: ["client/**/*.{js,jsx}"],

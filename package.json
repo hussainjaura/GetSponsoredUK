@@ -5,7 +5,8 @@
   "description": "Free tool to check if a UK job can sponsor a Skilled Worker visa.",
   "workspaces": [
     "client",
-    "server"
+    "server",
+    "extension"
   ],
   "scripts": {
     "dev": "concurrently -n server,client -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
@@ -13,7 +14,7 @@
     "dev:server": "npm run dev -w server",
     "build": "npm run build -w client",
     "build:lambda": "npm run build:lambda -w server",
-    "test": "npm test -w server",
+    "test": "npm test -w server -w extension",
     "lint": "eslint ."
   },
   "devDependencies": {
