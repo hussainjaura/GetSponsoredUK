@@ -1,0 +1,18 @@
+{
+  "name": "getsponsoreduk-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension that shows a sponsor badge on LinkedIn and Indeed job pages.",
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-vm-modules ../node_modules/jest/bin/jest.js"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "transform": {}
+  }
+}
