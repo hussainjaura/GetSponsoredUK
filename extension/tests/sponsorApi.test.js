@@ -60,8 +60,9 @@ describe("lookupWithCache", () => {
     const options = { apiUrl, fetchFn, store, cacheMs: 500, now: () => time };
 
     await lookupWithCache("Barclays Bank UK PLC", options);
-    await lookupWithCache("barclays bank uk plc", options);
+    const saved = await lookupWithCache("barclays bank uk plc", options);
     expect(fetchFn).toHaveBeenCalledTimes(1);
+    expect(saved).toMatchObject({ status: "green", fromCache: true });
 
     time = 2000;
     await lookupWithCache("Barclays Bank UK PLC", options);
