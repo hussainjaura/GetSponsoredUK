@@ -1,4 +1,4 @@
-const COLOURS = {
+export const COLOURS = {
   green: "#1a7f37",
   amber: "#b35900",
   red: "#c62828",
