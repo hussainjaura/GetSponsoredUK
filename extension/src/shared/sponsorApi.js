@@ -31,7 +31,7 @@ export async function lookupWithCache(rawName, { store, cacheMs, now = Date.now,
   const key = `sponsor:${cleanCompanyName(rawName).toLowerCase()}`;
   const saved = (await store.get(key))[key];
   if (saved && now() - saved.savedAt < cacheMs) {
-    return saved.result;
+    return { ...saved.result, fromCache: true };
   }
 
   const result = await lookupSponsor(rawName, options);

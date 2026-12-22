@@ -1,7 +1,7 @@
 /**
  * @jest-environment jsdom
  */
-import { getSite, readCompanyName } from "../src/content/sites.js";
+import { getSite, readCompanyName, readJobCards } from "../src/content/sites.js";
 
 // builds a small page: each item is [tag, attributes, text, children]:
 function build([tag, attrs = {}, text = "", children = []]) {
@@ -49,5 +49,27 @@ describe("readCompanyName", () => {
   test("returns an empty string when no job is open", () => {
     setPage(["main", {}, "", [["h1", {}, "Jobs for you"]]]);
     expect(readCompanyName(getSite("www.linkedin.com"))).toBe("");
+  });
+});
+
+describe("readJobCards", () => {
+  test("finds every company in the public linkedin job list", () => {
+    setPage(
+      ["h4", { class: "base-search-card__subtitle" }, "", [["a", {}, "\n  Admiral Money \n"]]],
+      ["h4", { class: "base-search-card__subtitle" }, "", [["a", {}, "JPMorganChase"]]],
+    );
+    const names = readJobCards(getSite("www.linkedin.com")).map((card) => card.companyName);
+    expect(names).toEqual(["Admiral Money", "JPMorganChase"]);
+  });
+
+  test("finds companies in the indeed list and skips empty ones", () => {
+    setPage(["span", { "data-testid": "company-name" }, "NHS Scotland"], ["span", { "data-testid": "company-name" }]);
+    const names = readJobCards(getSite("uk.indeed.com")).map((card) => card.companyName);
+    expect(names).toEqual(["NHS Scotland"]);
+  });
+
+  test("returns nothing when there is no list", () => {
+    setPage(["h1", {}, "Your profile"]);
+    expect(readJobCards(getSite("www.linkedin.com"))).toEqual([]);
   });
 });

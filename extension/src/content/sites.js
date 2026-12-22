@@ -11,6 +11,12 @@ const SITES = [
       // the public job page you see when logged out:
       ".topcard__org-name-link",
     ],
+    cardSelectors: [
+      ".job-card-container .artdeco-entity-lockup__subtitle",
+      ".job-card-container__primary-description",
+      // the public job search you see when logged out:
+      ".base-search-card__subtitle",
+    ],
   },
   {
     name: "indeed",
@@ -21,6 +27,7 @@ const SITES = [
       "[data-company-name='true']",
       ".jobsearch-JobInfoHeader-companyNameLink",
     ],
+    cardSelectors: ["[data-testid='company-name']", ".job_seen_beacon .companyName"],
   },
 ];
 
@@ -38,4 +45,17 @@ export function readCompanyName(site, doc = document) {
     }
   }
   return "";
+}
+
+// finds the company name of every job in the list, using the first selector that matches:
+export function readJobCards(site, doc = document) {
+  for (const selector of site.cardSelectors) {
+    const cards = [...doc.querySelectorAll(selector)]
+      .map((nameEl) => ({ nameEl, companyName: nameEl.textContent.trim() }))
+      .filter((card) => card.companyName);
+    if (cards.length) {
+      return cards;
+    }
+  }
+  return [];
 }

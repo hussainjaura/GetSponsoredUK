@@ -47,7 +47,7 @@ client/          react + vite frontend
   src/...        components, pages, context, hooks, utils
 docs/screenshots readme images
 extension/       chrome extension (manifest v3) for linkedin and indeed
-  src/content/   reads the company off the job page and draws the badge
+  src/content/   reads companies off the job page and list, and draws the badges
   src/shared/    calls the api and picks green, amber or red
   tests/         jest tests
 server/          express api
@@ -159,13 +159,15 @@ The extension puts a sponsor badge in the corner of LinkedIn and Indeed job page
 
 It only checks the sponsor. "Check salary and role" opens the job ad checker on the website for the full verdict. Answers are cached for 12 hours so flicking between jobs doesn't hit the api.
 
+Jobs in the search results list get a small badge under the company name too: "Sponsor", "Check further" or "Not on register", in the same colours. Hover over it for the reason where the site allows it. A job is only checked once you scroll to it, jobs from the same company share one lookup, and each page sends at most 40 lookups a minute, so on a very long list the last few badges say "Checking…" for a bit.
+
 ### Try it locally
 
 1. Open `chrome://extensions` and turn on Developer mode.
 2. Click **Load unpacked** and pick the `extension` folder.
 3. Open a job on LinkedIn or Indeed and the badge shows up bottom right.
 
-After changing the code, press the reload icon on the extension card and refresh the job page. The extension calls the live api, set in `extension/src/config.js` (keep it in step with `host_permissions` in `manifest.json`). Job sites change their markup often, so if the badge stops showing, the selectors in `extension/src/content/sites.js` are the first thing to check.
+After changing the code, press the reload icon on the extension card and refresh the job page. The extension calls the live api, set in `extension/src/config.js` (keep it in step with `host_permissions` in `manifest.json`). Job sites change their markup often, so if the badges stop showing, the selectors in `extension/src/content/sites.js` are the first thing to check.
 
 ## API
 
