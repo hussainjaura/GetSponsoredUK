@@ -81,7 +81,7 @@ Other scripts:
 |---|---|
 | `npm run dev:server` | API only, restarts on file changes |
 | `npm run dev:client` | client only |
-| `npm test` | runs the server and extension tests |
+| `npm test` | runs the client, server and extension tests |
 | `npm run import:sponsors -w server` | loads the latest sponsor register into the database |
 | `npm run import:salaries -w server` | loads the latest salary thresholds and occupation codes |
 | `npm run lint` | runs ESLint on the client, server and extension |

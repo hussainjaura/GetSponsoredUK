@@ -426,6 +426,13 @@ main:focus {
   text-decoration: none;
 }
 
+/* folded paste box, shown when a link already filled the job in: */
+.paste-instead summary {
+  padding: 0.75rem 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+
 .about details {
   border-bottom: 1px solid #ddd;
   padding: 0.75rem 0;
