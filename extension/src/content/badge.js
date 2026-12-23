@@ -42,8 +42,13 @@ export function createBadge(doc = document) {
   return host;
 }
 
+// points the full check link at the job that is open now:
+export function setCheckLink(host, checkLink) {
+  host.shadowRoot.querySelector("a").href = checkLink;
+}
+
 // fills the badge with the result for one company:
-export function renderBadge(host, result, siteUrl) {
+export function renderBadge(host, result, checkLink) {
   const card = host.shadowRoot.querySelector(".card");
   card.style.setProperty("--colour", COLOURS[result.status] || COLOURS.unknown);
   card.dataset.status = result.status;
@@ -69,7 +74,7 @@ export function renderBadge(host, result, siteUrl) {
   const links = document.createElement("div");
   links.className = "links";
   const fullCheck = document.createElement("a");
-  fullCheck.href = `${siteUrl}/check-job-ad`;
+  fullCheck.href = checkLink;
   fullCheck.target = "_blank";
   fullCheck.rel = "noopener";
   fullCheck.textContent = "Check salary and role";

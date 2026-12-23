@@ -14,7 +14,7 @@
     "dev:server": "npm run dev -w server",
     "build": "npm run build -w client",
     "build:lambda": "npm run build:lambda -w server",
-    "test": "npm test -w server -w extension",
+    "test": "npm test -w client -w server -w extension",
     "lint": "eslint ."
   },
   "devDependencies": {

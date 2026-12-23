@@ -38,4 +38,8 @@ export default [
       "no-unused-vars": ["error", { varsIgnorePattern: "^[A-Z]" }],
     },
   },
+  {
+    files: ["client/tests/**/*.js"],
+    languageOptions: { globals: { ...globals.jest } },
+  },
 ];

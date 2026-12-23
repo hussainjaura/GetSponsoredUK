@@ -11,9 +11,10 @@ function toFields(result) {
   };
 }
 
-// keeps the pasted ad, the extracted fields and any user edits for the job ad page:
-export default function useJobAdReader() {
-  const [fields, setFields] = useState(null);
+// keeps the pasted ad, the extracted fields and any user edits for the job ad page.
+// startFields is a job that came in with the link, if there was one:
+export default function useJobAdReader(startFields = null) {
+  const [fields, setFields] = useState(startFields);
   const [salaryInfo, setSalaryInfo] = useState(null);
   const [salaryCompetitive, setSalaryCompetitive] = useState(false);
   const [loading, setLoading] = useState(false);
