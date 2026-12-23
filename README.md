@@ -149,7 +149,7 @@ What it all costs on a normal month: nothing. Lambda's 1 million requests a mont
 
 ## Chrome extension
 
-The extension puts a sponsor badge in the corner of LinkedIn and Indeed job pages. It reads the company name from the job you have open (nothing else, and it never loads other pages from those sites), asks our api, and shows:
+The extension puts a sponsor badge in the corner of LinkedIn and Indeed job pages. It reads the company name, job title and salary from the job you have open (nothing else, and it never loads other pages from those sites). Only the company name goes to our api for the badge, which shows:
 
 | Badge | Means |
 |---|---|
@@ -157,7 +157,7 @@ The extension puts a sponsor badge in the corner of LinkedIn and Indeed job page
 | Amber | close name match, a B rating, or licensed for other routes only, so check further |
 | Red | not on the register |
 
-It only checks the sponsor. "Check salary and role" opens the job ad checker on the website for the full verdict. Answers are cached for 12 hours so flicking between jobs doesn't hit the api.
+It only checks the sponsor. "Check salary and role" opens the job ad checker on the website with the company, title and salary already filled in (they are only sent when you click it). If the job doesn't show a salary that box is left empty for you. Answers are cached for 12 hours so flicking between jobs doesn't hit the api.
 
 Jobs in the search results list get a small badge under the company name too: "Sponsor", "Check further" or "Not on register", in the same colours. Hover over it for the reason where the site allows it. A job is only checked once you scroll to it, jobs from the same company share one lookup, and each page sends at most 40 lookups a minute, so on a very long list the last few badges say "Checking…" for a bit.
 

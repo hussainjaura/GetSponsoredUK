@@ -1,7 +1,7 @@
 /**
  * @jest-environment jsdom
  */
-import { getSite, readCompanyName, readJobCards } from "../src/content/sites.js";
+import { getSite, readCompanyName, readJobCards, readJobTitle, readSalary } from "../src/content/sites.js";
 
 // builds a small page: each item is [tag, attributes, text, children]:
 function build([tag, attrs = {}, text = "", children = []]) {
@@ -49,6 +49,36 @@ describe("readCompanyName", () => {
   test("returns an empty string when no job is open", () => {
     setPage(["main", {}, "", [["h1", {}, "Jobs for you"]]]);
     expect(readCompanyName(getSite("www.linkedin.com"))).toBe("");
+  });
+});
+
+describe("readJobTitle", () => {
+  test("reads the title on linkedin", () => {
+    setPage(["div", { class: "job-details-jobs-unified-top-card__job-title" }, "", [["h1", {}, "\n Data Analyst "]]]);
+    expect(readJobTitle(getSite("www.linkedin.com"))).toBe("Data Analyst");
+  });
+
+  test("drops the job post ending on indeed", () => {
+    setPage(["h2", { "data-testid": "jobsearch-JobInfoHeader-title" }, "", [["span", {}, "Staff Nurse - Nights"], ["span", {}, " - job post"]]]);
+    expect(readJobTitle(getSite("uk.indeed.com"))).toBe("Staff Nurse - Nights");
+  });
+});
+
+describe("readSalary", () => {
+  test("skips the other pills on linkedin", () => {
+    const pill = { class: "job-details-preferences-and-skills__pill" };
+    setPage(["span", pill, "Remote"], ["span", pill, "£30K/yr - £35K/yr"], ["span", pill, "Full-time"]);
+    expect(readSalary(getSite("www.linkedin.com"))).toBe("£30K/yr - £35K/yr");
+  });
+
+  test("reads just the salary on indeed, not the job type after it", () => {
+    setPage(["div", { id: "salaryInfoAndJobType" }, "", [["span", {}, "£15.50 an hour"], ["span", {}, " - Permanent"]]]);
+    expect(readSalary(getSite("uk.indeed.com"))).toBe("£15.50 an hour");
+  });
+
+  test("is empty when the job has no salary", () => {
+    setPage(["div", { id: "salaryInfoAndJobType" }, "", [["span", {}, "Permanent"]]]);
+    expect(readSalary(getSite("uk.indeed.com"))).toBe("");
   });
 });
 
