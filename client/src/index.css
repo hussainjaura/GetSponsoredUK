@@ -491,3 +491,60 @@ main:focus {
     padding: 0.6rem 1.25rem;
   }
 }
+
+.browse-form {
+  margin: 1.5rem 0;
+}
+
+.browse-form button {
+  width: 100%;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 8px;
+  background: #0b57d0;
+  color: #fff;
+  cursor: pointer;
+}
+
+.browse-form button:disabled {
+  background: #9aa7bd;
+  cursor: not-allowed;
+}
+
+.small-heading {
+  font-size: 1.1rem;
+}
+
+/* city shortcuts wrap onto new lines and stay easy to tap: */
+.city-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.city-links a {
+  display: block;
+  padding: 0.6rem 0.9rem;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.page-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin: 1rem 0;
+}
+
+.page-links a {
+  padding: 0.6rem 0;
+  font-weight: 600;
+}

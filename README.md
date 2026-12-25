@@ -3,6 +3,7 @@
 A free web app that helps international students and graduates in the UK check, in seconds, whether a job could realistically sponsor them for a Skilled Worker visa.
 
 - Search a company against the Home Office Register of Licensed Sponsors.
+- Browse the licensed Skilled Worker sponsors in any UK town or city.
 - Paste a job advert and get a plain-English verdict on the sponsor, the role and the salary.
 
 **Try it:** https://main.d38472lvwvu7iu.amplifyapp.com
@@ -175,6 +176,7 @@ After changing the code, press the reload icon on the extension card and refresh
 |---|---|---|
 | GET | `/api/health` | health check |
 | GET | `/api/sponsors/search?q=` | finds licensed sponsors by company name (top 10, best match first) |
+| GET | `/api/sponsors/browse?town=&word=&page=` | lists Skilled Worker sponsors in a town or city, 20 a page, `word` is optional and filters by company name |
 | GET | `/api/occupations/suggest?title=` | suggests occupation codes for a job title |
 | POST | `/api/check/job-ad` | body `{ text }`, returns the company, job title, location and salary found in the ad |
 | POST | `/api/check/verdict` | body `{ companyName, jobTitle, salary, socCode?, isNewEntrant }`, returns `{ verdict, reasons, sponsor, occupation, salary, salaryComparison }` |
