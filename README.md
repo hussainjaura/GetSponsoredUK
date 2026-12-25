@@ -175,6 +175,7 @@ After changing the code, press the reload icon on the extension card and refresh
 |---|---|---|
 | GET | `/api/health` | health check |
 | GET | `/api/sponsors/search?q=` | finds licensed sponsors by company name (top 10, best match first) |
+| GET | `/api/sponsors/browse?town=&word=&page=` | lists Skilled Worker sponsors in a town or city, 20 a page, `word` is optional and filters by company name |
 | GET | `/api/occupations/suggest?title=` | suggests occupation codes for a job title |
 | POST | `/api/check/job-ad` | body `{ text }`, returns the company, job title, location and salary found in the ad |
 | POST | `/api/check/verdict` | body `{ companyName, jobTitle, salary, socCode?, isNewEntrant }`, returns `{ verdict, reasons, sponsor, occupation, salary, salaryComparison }` |
