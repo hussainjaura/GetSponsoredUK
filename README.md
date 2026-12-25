@@ -3,6 +3,7 @@
 A free web app that helps international students and graduates in the UK check, in seconds, whether a job could realistically sponsor them for a Skilled Worker visa.
 
 - Search a company against the Home Office Register of Licensed Sponsors.
+- Browse the licensed Skilled Worker sponsors in any UK town or city.
 - Paste a job advert and get a plain-English verdict on the sponsor, the role and the salary.
 
 **Try it:** https://main.d38472lvwvu7iu.amplifyapp.com

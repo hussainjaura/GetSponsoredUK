@@ -19,6 +19,12 @@ export async function searchSponsors(query) {
   return res.data;
 }
 
+// lists skilled worker sponsors in a town, a page at a time:
+export async function browseSponsors({ town, word, page }) {
+  const res = await api.get("/api/sponsors/browse", { params: { town, word: word || undefined, page } });
+  return res.data;
+}
+
 // pulls our { error: { message } } shape out of a failed request:
 export function getErrorMessage(err) {
   return err.response?.data?.error?.message || "Couldn't reach the server, please try again";

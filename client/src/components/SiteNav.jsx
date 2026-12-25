@@ -4,9 +4,10 @@ export default function SiteNav() {
   return (
     <nav className="site-nav" aria-label="Main">
       <NavLink to="/" end>
-        Search a company
+        Search
       </NavLink>
       <NavLink to="/check-job-ad">Check a job ad</NavLink>
+      <NavLink to="/browse">Browse</NavLink>
       <NavLink to="/about">About</NavLink>
     </nav>
   );
